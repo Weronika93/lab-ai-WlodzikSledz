@@ -9,12 +9,14 @@ import pandas as pd
 
 def srednie_hr(df):
     """Zwraca srednia wartosc tetna z kolumny 'HR (bpm)'.
+
      Args:
         df (pandas.DataFrame): dane zwrocone przez wczytaj_dane().
 
     Returns:
         float: srednie tetno w bpm.
     """
+    # Gdy brak danych lub kolumny, zwracamy nan zamiast zmieniac braki na zero.
     if df is None or df.empty or "HR (bpm)" not in df.columns:
         return float("nan")
 
@@ -31,6 +33,7 @@ def maks_hr(df):
     Returns:
         float: maksymalne tetno w bpm.
     """
+    # Gdy brak danych lub kolumny, zwracamy nan zamiast zmieniac braki na zero.
     if df is None or df.empty or "HR (bpm)" not in df.columns:
         return float("nan")
 
