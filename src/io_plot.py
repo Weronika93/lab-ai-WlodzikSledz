@@ -24,9 +24,7 @@ def wczytaj_dane(sciezka):
     Returns:
         pandas.DataFrame: wczytane dane.
     """
-    # TODO: zastap ponizsze faktycznym wczytaniem pliku CSV
-    print("   [!] wczytaj_dane() zwraca dane przykladowe - do zaimplementowania")
-    return pd.DataFrame({"czas (s)": [0, 1, 2], "HR (bpm)": [72, 74, 73]})
+    return pd.read_csv(sciezka)
 
 
 def rysuj_wykres(df, plik_wyjsciowy):
@@ -41,6 +39,15 @@ def rysuj_wykres(df, plik_wyjsciowy):
     Returns:
         str: sciezka zapisanego pliku (ta sama, co plik_wyjsciowy).
     """
-    # TODO: zaimplementuj rysowanie i zapis wykresu
-    print("   [!] rysuj_wykres() nic jeszcze nie rysuje - do zaimplementowania")
+    figura, os = plt.subplots()
+    try:
+        os.plot(df["czas (s)"], df["HR (bpm)"])
+        os.set_title("HR w czasie")
+        os.set_xlabel("czas (s)")
+        os.set_ylabel("HR (bpm)")
+        os.grid(True)
+        figura.savefig(plik_wyjsciowy)
+    finally:
+        plt.close(figura)
+
     return plik_wyjsciowy
